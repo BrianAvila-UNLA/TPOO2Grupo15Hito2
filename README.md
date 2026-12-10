@@ -51,6 +51,34 @@ Ingresar desde el navegador a:
 
 http://localhost:8080/
 
+## API REST
+
+La documentación interactiva Swagger está disponible en
+http://localhost:8080/swagger-ui/index.html. Los endpoints `/api/**` son públicos
+para poder probarlos desde Swagger; el resto de la aplicación mantiene su
+autenticación.
+
+### Crear un plato
+
+`POST /api/platos`
+
+```json
+{
+  "nombrePlato": "Hamburguesa",
+  "precioVenta": 2500.00,
+  "costoProduccion": 1200.00,
+  "unidadVentaId": 1
+}
+```
+
+Una creación exitosa responde `201 Created`. El identificador de unidad debe
+corresponder a una unidad existente.
+
+### Buscar platos
+
+`GET /api/platos?nombre=hamburguesa&unidadVentaId=1&activo=true`
+
+El GET filtra por nombre (coincidencia parcial), unidad de venta y estado activo.
 
 ## Casos de Uso Implementados - Pull Request
 

@@ -18,6 +18,8 @@ public interface IPlatoService {
 
     public List<Plato> findByUnidadVenta(UnidadVenta unidadVenta);
 
+    List<Plato> buscarPorFiltros(String nombre, long unidadVentaId, boolean activo);
+
     void inactivar(long id);
 
     void activar(long id);

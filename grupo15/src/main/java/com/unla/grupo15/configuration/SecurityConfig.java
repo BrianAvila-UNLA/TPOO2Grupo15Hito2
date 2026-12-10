@@ -26,6 +26,8 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/favicon.ico", "/css/**", "/images/**", "/usuarios/login", "/unidades/registrar").permitAll()
+                        .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+                        .requestMatchers("/api/**").permitAll()
                         .requestMatchers("/error/**").permitAll()
                         .requestMatchers("/cajero/**").hasRole("EMPLEADO")
                         .requestMatchers("/empleado/**").hasRole("EMPLEADO")
