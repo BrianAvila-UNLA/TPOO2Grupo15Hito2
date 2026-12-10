@@ -75,3 +75,4 @@ http://localhost:8080/
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/18 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/19 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/20 (Brian Avila)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/21 (Ignacio David Vega)
