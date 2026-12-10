@@ -48,6 +48,11 @@ public class PlatoService implements IPlatoService {
     }
 
     @Override
+    public List<Plato> buscarPorFiltros(String nombre, long unidadVentaId, boolean activo) {
+        return platoRepository.buscarPorFiltros(nombre, unidadVentaId, activo);
+    }
+
+    @Override
     public void inactivar(long id) {
         Plato plato = platoRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("No se encontró el plato"));
