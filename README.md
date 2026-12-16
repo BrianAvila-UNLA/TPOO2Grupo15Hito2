@@ -80,6 +80,33 @@ corresponder a una unidad existente.
 
 El GET filtra por nombre (coincidencia parcial), unidad de venta y estado activo.
 
+### Pedidos — Brian Avila (`PedidoRestController`)
+
+#### Registrar un pedido
+
+`POST /api/pedidos`
+
+```json
+{
+  "unidadVentaId": 1,
+  "productos": {
+    "1": 2,
+    "2": 1
+  }
+}
+```
+
+El pedido se registra con la fecha actual y el festival asignado a la unidad de
+venta. Solo se aceptan platos activos de esa unidad y dentro de las fechas del
+festival. Una creación exitosa responde `201 Created`.
+
+#### Buscar pedidos
+
+`GET /api/pedidos?unidadVentaId=1&festivalId=1&fechaDesde=2026-10-24&fechaHasta=2026-12-31`
+
+El GET requiere los cuatro filtros: unidad de venta, festival y rango de fechas
+(ambos extremos incluidos). Las fechas deben enviarse en formato `AAAA-MM-DD`.
+
 ## Casos de Uso Implementados - Pull Request
 
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/1 (Ignacio David Vega)

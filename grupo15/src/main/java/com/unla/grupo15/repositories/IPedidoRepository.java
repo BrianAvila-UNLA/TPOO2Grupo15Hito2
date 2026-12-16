@@ -21,6 +21,21 @@ public interface IPedidoRepository extends JpaRepository<Pedido, Long> {
 
     public abstract List<Pedido> findByUnidadVenta(UnidadVenta unidadVenta);
 
+    @Query("""
+            SELECT DISTINCT p FROM Pedido p
+            JOIN FETCH p.detalles detalle
+            JOIN FETCH detalle.plato
+            WHERE p.unidadVenta.idUnidadVenta = :unidadVentaId
+              AND p.festival.idFestival = :festivalId
+              AND p.fechaPedido BETWEEN :fechaDesde AND :fechaHasta
+            ORDER BY p.fechaPedido DESC, p.id DESC
+            """)
+    List<Pedido> buscarPorFiltros(
+            @Param("unidadVentaId") long unidadVentaId,
+            @Param("festivalId") long festivalId,
+            @Param("fechaDesde") LocalDate fechaDesde,
+            @Param("fechaHasta") LocalDate fechaHasta);
+
     @Query("SELECT SUM(dp.subtotal) FROM Pedido p JOIN p.detalles dp WHERE p.unidadVenta = :unidad")
     public abstract BigDecimal sumarRecaudacionPorUnidad(@Param("unidad") UnidadVenta unidad);
 

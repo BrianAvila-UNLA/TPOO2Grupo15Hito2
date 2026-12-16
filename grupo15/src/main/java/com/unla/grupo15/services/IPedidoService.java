@@ -23,6 +23,9 @@ public interface IPedidoService {
 
     Pedido registrarPedido(Map<Long, Long> platosConCantidad, UnidadVenta unidadVenta);
 
+    List<Pedido> buscarPorFiltros(
+            long unidadVentaId, long festivalId, LocalDate fechaDesde, LocalDate fechaHasta);
+
     long countByUnidadVenta(UnidadVenta unidadVenta);
     BigDecimal sumarRecaudacionPorUnidad(UnidadVenta unidadVenta);
 

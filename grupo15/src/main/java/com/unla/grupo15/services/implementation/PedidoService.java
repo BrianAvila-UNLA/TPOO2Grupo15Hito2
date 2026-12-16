@@ -116,6 +116,13 @@ public class PedidoService implements IPedidoService {
         throw new IllegalArgumentException("No se pudo registrar un pedido sin productos.");
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<Pedido> buscarPorFiltros(
+            long unidadVentaId, long festivalId, LocalDate fechaDesde, LocalDate fechaHasta) {
+        return pedidoRepository.buscarPorFiltros(unidadVentaId, festivalId, fechaDesde, fechaHasta);
+    }
+
     private void validarFechaPedido(LocalDate fechaPedido) {
         if (fechaPedido == null || !fechaPedido.equals(LocalDate.now(APPLICATION_ZONE))) {
             throw new IllegalArgumentException("La fecha del pedido debe ser la fecha actual.");
