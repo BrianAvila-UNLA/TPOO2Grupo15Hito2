@@ -131,3 +131,4 @@ El GET requiere los cuatro filtros: unidad de venta, festival y rango de fechas
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/19 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/20 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/21 (Ignacio David Vega)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/22 (Brian Avila)
