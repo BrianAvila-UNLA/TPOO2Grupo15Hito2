@@ -14,6 +14,6 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("Epicentro Gourmet API")
                         .version("1.0")
-                        .description("API REST para la gestión de platos."));
+                        .description("API REST para la gestión de platos y pedidos."));
     }
 }
