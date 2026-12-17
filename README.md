@@ -178,7 +178,7 @@ Ejemplo para un foodtruck:
 
 `GET /api/unidades?nombreComercial=Morada&codigoUnico=MM-1111111&tipo=PUESTO`
 
-`GET /api/unidades?nombreComercial=Carrusel&codigoUnico=LL-1001011&tipo=FOODTRUCK`
+`GET /api/unidades?nombreComercial=Carrusel&codigoUnico=LM-1221011&tipo=FOODTRUCK`
 
 El GET requiere los tres filtros: nombre comercial, código único y tipo. El
 nombre comercial admite coincidencia parcial, mientras que el código único se
