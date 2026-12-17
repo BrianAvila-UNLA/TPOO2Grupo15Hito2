@@ -111,6 +111,25 @@ El GET requiere los cuatro filtros: unidad de venta, festival y rango de fechas
 
 ### Unidades de venta (ROMERO GABRIEL OMAR)
 
+### Detalles del controlador
+
+El controlador `UnidadVentaRestController` maneja las operaciones REST de
+UnidadVenta en la ruta base `/api/unidades`.
+
+- `POST /api/unidades`: crea una unidad de venta de tipo `FOODTRUCK` o `PUESTO`.
+- `GET /api/unidades`: busca unidades mediante tres filtros: nombre comercial,
+  código único y tipo.
+- El nombre comercial admite coincidencia parcial.
+- El código único se compara de forma exacta.
+- El tipo debe ser `FOODTRUCK` o `PUESTO`.
+- La respuesta incluye solamente los datos correspondientes al tipo creado o
+  encontrado.
+- Una creación correcta responde `201 Created`.
+- Una búsqueda correcta responde `200 OK`; si no hay coincidencias devuelve
+  una lista vacía.
+- Los datos inválidos responden `400 Bad Request`.
+- Un festival inexistente responde `404 Not Found`.
+
 #### Crear una unidad de venta
 
 `POST /api/unidades`
@@ -158,6 +177,7 @@ Ejemplo para un foodtruck:
 ## Buscar unidades de venta
 
 `GET /api/unidades?nombreComercial=Morada&codigoUnico=MM-1111111&tipo=PUESTO`
+
 `GET /api/unidades?nombreComercial=Carrusel&codigoUnico=LL-1001011&tipo=FOODTRUCK`
 
 El GET requiere los tres filtros: nombre comercial, código único y tipo. El
