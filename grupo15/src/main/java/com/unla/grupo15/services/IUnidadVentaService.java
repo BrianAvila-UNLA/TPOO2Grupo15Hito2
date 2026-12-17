@@ -11,7 +11,11 @@ public interface IUnidadVentaService {
 
     List<UnidadVenta> getAll();
 
-    List<UnidadVenta> buscarPorFiltros(String nombreComercial, String codigoUnico, String tipo);
+    List<UnidadVenta> buscarPorFiltros(
+            String nombreComercial,
+            long superficieMin,
+            long superficieMax,
+            String tipo);
 
     Optional<UnidadVenta> findById(long id);
 
