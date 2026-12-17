@@ -11,6 +11,8 @@ public interface IUnidadVentaService {
 
     List<UnidadVenta> getAll();
 
+    List<UnidadVenta> buscarPorFiltros(String nombreComercial, String codigoUnico, String tipo);
+
     Optional<UnidadVenta> findById(long id);
 
     UnidadVenta findByResponsableCargo(Usuario responsableCargo);
