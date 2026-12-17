@@ -176,15 +176,19 @@ Ejemplo para un foodtruck:
 
 ## Buscar unidades de venta
 
-`GET /api/unidades?nombreComercial=Morada&codigoUnico=MM-1111111&tipo=PUESTO`
+`GET /api/unidades?nombreComercial=Morada&superficieMin=20&superficieMax=40&tipo=PUESTO`
 
-`GET /api/unidades?nombreComercial=Carrusel&codigoUnico=LM-1221011&tipo=FOODTRUCK`
+`GET /api/unidades?nombreComercial=Carrusel&superficieMin=5&superficieMax=15&tipo=FOODTRUCK`
 
-El GET requiere los tres filtros: nombre comercial, código único y tipo. El
-nombre comercial admite coincidencia parcial, mientras que el código único se
-compara de forma exacta. El tipo debe ser FOODTRUCK o PUESTO.
+El GET requiere cuatro filtros: nombre comercial, superficie mínima, superficie
+máxima y tipo.
 
-Si no encuentra unidades, responde 200 OK con una lista vacía.
+- El nombre comercial admite coincidencia parcial. 
+- La superficie mínima y máxima se incluyen en el rango, por lo que una unidad cuya superficie sea igual a
+  cualquiera de esos valores también será encontrada.
+- El tipo debe ser FOODTRUCK o PUESTO.
+- Si la superficie mínima es mayor que la superficie máxima, responde 400 Bad Request.
+- Si no encuentra unidades, responde 200 OK con una lista vacía.
 
 -------------------------------------------------------------------------------------------------
 ## Casos de Uso Implementados - Pull Request
@@ -216,3 +220,4 @@ Si no encuentra unidades, responde 200 OK con una lista vacía.
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/21 (Ignacio David Vega)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/22 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/23 (Romero Gabriel Omar)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/24 (Romero Gabriel Omar - Modificación porque la busqueda por código único no me convencio)
