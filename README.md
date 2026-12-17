@@ -80,6 +80,117 @@ corresponder a una unidad existente.
 
 El GET filtra por nombre (coincidencia parcial), unidad de venta y estado activo.
 
+### Pedidos — Brian Avila (`PedidoRestController`)
+
+#### Registrar un pedido
+
+`POST /api/pedidos`
+
+```json
+{
+  "unidadVentaId": 1,
+  "productos": {
+    "1": 2,
+    "2": 1
+  }
+}
+```
+
+El pedido se registra con la fecha actual y el festival asignado a la unidad de
+venta. Solo se aceptan platos activos de esa unidad y dentro de las fechas del
+festival. Una creación exitosa responde `201 Created`.
+
+#### Buscar pedidos
+
+`GET /api/pedidos?unidadVentaId=1&festivalId=1&fechaDesde=2026-10-24&fechaHasta=2026-12-31`
+
+El GET requiere los cuatro filtros: unidad de venta, festival y rango de fechas
+(ambos extremos incluidos). Las fechas deben enviarse en formato `AAAA-MM-DD`.
+
+--------------------------------------------------------------------------------------------
+
+### Unidades de venta (ROMERO GABRIEL OMAR)
+
+### Detalles del controlador
+
+El controlador `UnidadVentaRestController` maneja las operaciones REST de
+UnidadVenta en la ruta base `/api/unidades`.
+
+- `POST /api/unidades`: crea una unidad de venta de tipo `FOODTRUCK` o `PUESTO`.
+- `GET /api/unidades`: busca unidades mediante tres filtros: nombre comercial,
+  código único y tipo.
+- El nombre comercial admite coincidencia parcial.
+- El código único se compara de forma exacta.
+- El tipo debe ser `FOODTRUCK` o `PUESTO`.
+- La respuesta incluye solamente los datos correspondientes al tipo creado o
+  encontrado.
+- Una creación correcta responde `201 Created`.
+- Una búsqueda correcta responde `200 OK`; si no hay coincidencias devuelve
+  una lista vacía.
+- Los datos inválidos responden `400 Bad Request`.
+- Un festival inexistente responde `404 Not Found`.
+
+#### Crear una unidad de venta
+
+`POST /api/unidades`
+
+Una creación exitosa responde 201 Created. El identificador del festival debe
+corresponder a un festival existente.
+
+Para crear un puesto desarmable, se debe
+usar "tipo": "PUESTO", cantidadCarpas y tiempoMontaje. 
+
+Para crear un foodtruck, se debe 
+usar "tipo": "FOODTRUCK", "patente": "string" e indicar si hay conexión eléctrica "conexionElectrica": true / false.
+
+Ejemplo para un puesto desarmable:
+
+```json
+{
+  "tipo": "PUESTO",
+  "nombreComercial": "Morada",
+  "superficie": 30,
+  "codigoUnico": "MM-1111111",
+  "festivalId": 1,
+  "patente": "string",
+  "conexionElectrica": false,
+  "cantidadCarpas": 4,
+  "tiempoMontaje": 120
+}
+```
+Ejemplo para un foodtruck:
+
+```json
+{
+  "tipo": "FOODTRUCK",
+  "nombreComercial": "Carrusel",
+  "superficie": 10,
+  "codigoUnico": "LM-1221011",
+  "festivalId": 1,
+  "patente": "OI888LL",
+  "conexionElectrica": true,
+  "cantidadCarpas": 0,
+  "tiempoMontaje": 0
+}
+```
+
+## Buscar unidades de venta
+
+`GET /api/unidades?nombreComercial=Morada&superficieMin=20&superficieMax=40&tipo=PUESTO`
+
+`GET /api/unidades?nombreComercial=Carrusel&superficieMin=5&superficieMax=15&tipo=FOODTRUCK`
+
+El GET requiere cuatro filtros: nombre comercial, superficie mínima, superficie
+máxima y tipo.
+
+- El nombre comercial admite coincidencia parcial. 
+- La superficie mínima y máxima se incluyen en el rango, por lo que una unidad cuya superficie sea igual a
+  cualquiera de esos valores también será encontrada.
+- El tipo debe ser FOODTRUCK o PUESTO.
+- Si la superficie mínima es mayor que la superficie máxima, responde 400 Bad Request.
+- Si no encuentra unidades, responde 200 OK con una lista vacía.
+
+-------------------------------------------------------------------------------------------------
 ## Casos de Uso Implementados - Pull Request
 
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/1 (Ignacio David Vega)
@@ -103,3 +214,10 @@ El GET filtra por nombre (coincidencia parcial), unidad de venta y estado activo
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/18 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/19 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/20 (Brian Avila)
+
+## API REST - Pull Request
+
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/21 (Ignacio David Vega)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/22 (Brian Avila)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/23 (Romero Gabriel Omar)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/24 (Romero Gabriel Omar - Modificación porque la busqueda por código único no me convencio)
