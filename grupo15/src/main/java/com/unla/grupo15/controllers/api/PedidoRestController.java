@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -59,6 +60,21 @@ public class PedidoRestController {
             @ApiResponse(responseCode = "404", description = "Unidad de venta inexistente",
                     content = @Content)
     })
+    @io.swagger.v3.oas.annotations.parameters.RequestBody(
+            description = "En productos, cada clave es un ID de plato y su valor es la cantidad.",
+            content = @Content(
+                    schema = @Schema(implementation = PedidoCreateRequest.class),
+                    examples = @ExampleObject(
+                            name = "Pedido con dos productos",
+                            value = """
+                                    {
+                                      "unidadVentaId": 1,
+                                      "productos": {
+                                        "1": 2,
+                                        "2": 1
+                                      }
+                                    }
+                                    """)))
     public ResponseEntity<PedidoResponse> crear(@Valid @RequestBody PedidoCreateRequest request) {
         UnidadVenta unidadVenta = unidadVentaService.findById(request.unidadVentaId())
                 .orElseThrow(() -> new ResponseStatusException(
