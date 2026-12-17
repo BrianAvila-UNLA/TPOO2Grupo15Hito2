@@ -165,7 +165,7 @@ Ejemplo para un foodtruck:
   "tipo": "FOODTRUCK",
   "nombreComercial": "Carrusel",
   "superficie": 10,
-  "codigoUnico": "LL-1001011",
+  "codigoUnico": "LM-1221011",
   "festivalId": 1,
   "patente": "OI888LL",
   "conexionElectrica": true,
