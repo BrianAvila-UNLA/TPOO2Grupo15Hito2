@@ -34,15 +34,15 @@ public class UnidadVentaService implements IUnidadVentaService {
     @Override
     public List<UnidadVenta> buscarPorFiltros(
             String nombreComercial,
-            String codigoUnico,
+            long superficieMin,
+            long superficieMax,
             String tipo) {
         String nombreNormalizado = nombreComercial.trim().toLowerCase(Locale.ROOT);
-        String codigoNormalizado = codigoUnico.trim().toLowerCase(Locale.ROOT);
         return unidadVentaRepository.findAll().stream()
                 .filter(unidad -> unidad.getNombreComercial().toLowerCase(Locale.ROOT)
                         .contains(nombreNormalizado))
-                .filter(unidad -> unidad.getCodigoUnico().toLowerCase(Locale.ROOT)
-                        .equals(codigoNormalizado))
+                .filter(unidad -> unidad.getSuperficie() >= superficieMin
+                        && unidad.getSuperficie() <= superficieMax)
                 .filter(unidad -> coincideTipo(unidad, tipo))
                 .toList();
     }

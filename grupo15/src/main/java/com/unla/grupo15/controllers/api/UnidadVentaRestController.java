@@ -19,6 +19,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Positive;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -77,21 +78,34 @@ public class UnidadVentaRestController {
 
     @GetMapping
     @Operation(summary = "Buscar unidades de venta por filtros",
-            description = "Filtra por nombre comercial, código único y tipo de unidad.")
+            description = "Filtra por nombre comercial, rango inclusivo de superficie y tipo.")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Unidades de venta encontradas",
                     content = @Content(array = @ArraySchema(
-                            schema = @Schema(implementation = UnidadVentaResponse.class))))
+                            schema = @Schema(implementation = UnidadVentaResponse.class)))),
+            @ApiResponse(responseCode = "400", description = "Filtros inválidos",
+                    content = @Content)
     })
     public List<UnidadVentaResponse> buscar(
             @Parameter(description = "Nombre completo o parcial de la unidad")
             @RequestParam @NotBlank String nombreComercial,
-            @Parameter(description = "Código único de la unidad")
-            @RequestParam @NotBlank String codigoUnico,
+            @Parameter(description = "Superficie mínima (inclusive)")
+            @RequestParam @Positive long superficieMin,
+            @Parameter(description = "Superficie máxima (inclusive)")
+            @RequestParam @Positive long superficieMax,
             @Parameter(description = "Tipo de unidad: FOODTRUCK o PUESTO")
             @RequestParam @Pattern(regexp = "FOODTRUCK|PUESTO") String tipo) {
+        if (superficieMin > superficieMax) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La superficie mínima no puede ser mayor que la superficie máxima.");
+        }
+
         return unidadVentaService.buscarPorFiltros(
-                        nombreComercial, codigoUnico, tipo.toUpperCase(Locale.ROOT)).stream()
+                        nombreComercial,
+                        superficieMin,
+                        superficieMax,
+                        tipo.toUpperCase(Locale.ROOT)).stream()
                 .map(UnidadVentaRestController::toResponse)
                 .toList();
     }
