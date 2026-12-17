@@ -107,6 +107,66 @@ festival. Una creación exitosa responde `201 Created`.
 El GET requiere los cuatro filtros: unidad de venta, festival y rango de fechas
 (ambos extremos incluidos). Las fechas deben enviarse en formato `AAAA-MM-DD`.
 
+--------------------------------------------------------------------------------------------
+
+### Unidades de venta (ROMERO GABRIEL OMAR)
+
+#### Crear una unidad de venta
+
+`POST /api/unidades`
+
+Una creación exitosa responde 201 Created. El identificador del festival debe
+corresponder a un festival existente.
+
+Para crear un puesto desarmable, se debe
+usar "tipo": "PUESTO", cantidadCarpas y tiempoMontaje. 
+
+Para crear un foodtruck, se debe 
+usar "tipo": "FOODTRUCK", "patente": "string" e indicar si hay conexión eléctrica "conexionElectrica": true / false.
+
+Ejemplo para un puesto desarmable:
+
+```json
+{
+  "tipo": "PUESTO",
+  "nombreComercial": "Morada",
+  "superficie": 30,
+  "codigoUnico": "MM-1111111",
+  "festivalId": 1,
+  "patente": "string",
+  "conexionElectrica": false,
+  "cantidadCarpas": 4,
+  "tiempoMontaje": 120
+}
+```
+Ejemplo para un foodtruck:
+
+```json
+{
+  "tipo": "FOODTRUCK",
+  "nombreComercial": "Carrusel",
+  "superficie": 10,
+  "codigoUnico": "LL-1001011",
+  "festivalId": 1,
+  "patente": "OI888LL",
+  "conexionElectrica": true,
+  "cantidadCarpas": 0,
+  "tiempoMontaje": 0
+}
+```
+
+## Buscar unidades de venta
+
+`GET /api/unidades?nombreComercial=Morada&codigoUnico=MM-1111111&tipo=PUESTO`
+`GET /api/unidades?nombreComercial=Carrusel&codigoUnico=LL-1001011&tipo=FOODTRUCK`
+
+El GET requiere los tres filtros: nombre comercial, código único y tipo. El
+nombre comercial admite coincidencia parcial, mientras que el código único se
+compara de forma exacta. El tipo debe ser FOODTRUCK o PUESTO.
+
+Si no encuentra unidades, responde 200 OK con una lista vacía.
+
+-------------------------------------------------------------------------------------------------
 ## Casos de Uso Implementados - Pull Request
 
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/1 (Ignacio David Vega)
@@ -130,5 +190,9 @@ El GET requiere los cuatro filtros: unidad de venta, festival y rango de fechas
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/18 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/19 (Brian Avila)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/20 (Brian Avila)
+
+## API REST - Pull Request
+
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/21 (Ignacio David Vega)
 * https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/22 (Brian Avila)
+* https://github.com/BrianAvila-UNLA/TPOO2Grupo15Hito2/pull/23 (Romero Gabriel Omar)
